@@ -22,12 +22,13 @@ describe("krHolidayName", () => {
   it("대체공휴일", () => {
     expect(krHolidayName("2026-03-02")).toBe("대체공휴일"); // 삼일절(일) 대체
     expect(krHolidayName("2026-08-17")).toBe("대체공휴일"); // 광복절(토) 대체
-    expect(krHolidayName("2026-09-28")).toBe("대체공휴일"); // 추석 연휴 토요일 대체
   });
 
   it("평일은 null", () => {
     expect(krHolidayName("2026-09-03")).toBeNull();
     expect(krHolidayName("2026-11-11")).toBeNull();
+    // 추석 연휴(목·금·토)가 토요일과만 겹침 — 설날·추석은 일요일 겹침에만 대체 적용되므로 평일
+    expect(krHolidayName("2026-09-28")).toBeNull();
   });
 
   it("데이터 범위 밖은 null", () => {
