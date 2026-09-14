@@ -9,20 +9,31 @@ import {
   type RequestRow,
 } from "@/lib/leave/request";
 
-/** 승인 페이지: 상태/종류 필터 */
+export const APPROVALS_PAGE_SIZE = 20;
+
+/** 승인 페이지: 상태/종류 필터 + 페이지네이션 */
 export async function getRequestsForApproval(filter: {
   status?: LeaveStatus;
   type?: LeaveType;
-}): Promise<RequestRow[]> {
-  const rows = await db.leaveRequest.findMany({
-    where: { status: filter.status, type: filter.type },
-    select: requestSelect,
-    orderBy:
-      filter.status === "PENDING"
-        ? [{ startDate: "asc" }]
-        : [{ decidedAt: "desc" }, { createdAt: "desc" }],
-  });
-  return rows.map(toRequestRow);
+  page?: number;
+}): Promise<{ rows: RequestRow[]; total: number }> {
+  const page = Math.max(1, filter.page ?? 1);
+  const where = { status: filter.status, type: filter.type };
+
+  const [rows, total] = await Promise.all([
+    db.leaveRequest.findMany({
+      where,
+      select: requestSelect,
+      orderBy:
+        filter.status === "PENDING"
+          ? [{ startDate: "asc" }]
+          : [{ decidedAt: "desc" }, { createdAt: "desc" }],
+      take: APPROVALS_PAGE_SIZE,
+      skip: (page - 1) * APPROVALS_PAGE_SIZE,
+    }),
+    db.leaveRequest.count({ where }),
+  ]);
+  return { rows: rows.map(toRequestRow), total };
 }
 
 /** 상태별 건수 (탭 배지) */

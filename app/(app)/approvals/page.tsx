@@ -1,9 +1,10 @@
 import { requireApprover } from "@/lib/auth/dal";
 import {
+  APPROVALS_PAGE_SIZE,
   getRequestCounts,
   getRequestsForApproval,
 } from "@/lib/approvals/queries";
-import { Card, CardBody, ChipLink } from "@/components/ui";
+import { Card, CardBody, ChipLink, Pagination } from "@/components/ui";
 import { RequestTable } from "@/components/request-table";
 import { DecisionForm } from "./decision-form";
 import { cn } from "@/lib/cn";
@@ -35,11 +36,14 @@ export default async function ApprovalsPage({
 
   const status: LeaveStatus = pick(sp.status, LEAVE_STATUSES) ?? "PENDING";
   const type: LeaveType | undefined = pick(sp.type, LEAVE_TYPES);
+  const pageNum = typeof sp.page === "string" ? Number(sp.page) : NaN;
+  const page = Number.isInteger(pageNum) && pageNum >= 1 ? pageNum : 1;
 
-  const [counts, rows] = await Promise.all([
+  const [counts, { rows, total }] = await Promise.all([
     getRequestCounts(),
-    getRequestsForApproval({ status, type }),
+    getRequestsForApproval({ status, type, page }),
   ]);
+  const totalPages = Math.max(1, Math.ceil(total / APPROVALS_PAGE_SIZE));
 
   const typeQuery = type ? `&type=${type}` : "";
 
@@ -100,6 +104,12 @@ export default async function ApprovalsPage({
           />
         </CardBody>
       </Card>
+
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        makeHref={(p) => `/approvals?status=${status}${typeQuery}&page=${p}`}
+      />
     </div>
   );
 }
