@@ -29,6 +29,10 @@ export const resetPasswordSchema = z.object({
   newPassword: passwordField,
 });
 
+export const deleteUserSchema = z.object({
+  userId: z.string().min(1),
+});
+
 export const setBalanceSchema = z.object({
   userId: z.string().min(1),
   year: z.coerce.number().int().min(2000).max(2100),

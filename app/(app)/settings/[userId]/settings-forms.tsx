@@ -1,7 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { resetPassword, setBalance, updateUser } from "@/lib/users/actions";
+import {
+  deleteUser,
+  resetPassword,
+  setBalance,
+  updateUser,
+} from "@/lib/users/actions";
 import {
   Field,
   Input,
@@ -84,6 +89,42 @@ export function ResetPasswordForm({ userId }: { userId: string }) {
       <SubmitButton pendingText="변경 중…" variant="secondary">
         비밀번호 초기화
       </SubmitButton>
+    </form>
+  );
+}
+
+export function DeleteUserForm({
+  userId,
+  isSelf,
+}: {
+  userId: string;
+  isSelf: boolean;
+}) {
+  const [state, action] = useActionState(deleteUser, initial);
+  return (
+    <form
+      action={action}
+      className="space-y-3"
+      onSubmit={(e) => {
+        if (!window.confirm("이 계정을 삭제하시겠습니까? 로그인이 차단되고 목록에서 숨겨집니다.")) {
+          e.preventDefault();
+        }
+      }}
+    >
+      {state.message ? (
+        <FormMessage ok={state.ok}>{state.message}</FormMessage>
+      ) : null}
+      <input type="hidden" name="userId" value={userId} />
+      <p className="text-xs text-muted">
+        삭제해도 신청 내역·연차 데이터는 보존됩니다. 로그인과 목록 노출만 차단되며,
+        상태를 다시 &ldquo;활성&rdquo;으로 바꾸면 복구할 수 있습니다.
+      </p>
+      <SubmitButton pendingText="삭제 중…" variant="danger" disabled={isSelf}>
+        계정 삭제
+      </SubmitButton>
+      {isSelf ? (
+        <p className="text-xs text-faint">본인 계정은 삭제할 수 없습니다.</p>
+      ) : null}
     </form>
   );
 }
