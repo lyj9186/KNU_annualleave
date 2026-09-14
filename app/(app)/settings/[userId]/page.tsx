@@ -8,6 +8,7 @@ import { DEFAULT_ANNUAL_DAYS } from "@/lib/leave";
 import { ymdKo } from "@/lib/datetime";
 import {
   BalanceForm,
+  DeleteUserForm,
   ResetPasswordForm,
   UserEditForm,
 } from "./settings-forms";
@@ -17,7 +18,7 @@ export default async function UserDetailPage({
 }: {
   params: Promise<{ userId: string }>;
 }) {
-  await requireMaster();
+  const master = await requireMaster();
   const { userId } = await params;
   const detail = await getUserDetail(userId);
   if (!detail) notFound();
@@ -56,6 +57,13 @@ export default async function UserDetailPage({
           <CardHeader title="비밀번호 초기화" />
           <CardBody>
             <ResetPasswordForm userId={user.id} />
+          </CardBody>
+        </Card>
+
+        <Card>
+          <CardHeader title="계정 삭제" />
+          <CardBody>
+            <DeleteUserForm userId={user.id} isSelf={user.id === master.id} />
           </CardBody>
         </Card>
 

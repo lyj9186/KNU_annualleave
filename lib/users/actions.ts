@@ -8,6 +8,7 @@ import { revalidateUserViews } from "@/lib/revalidate";
 import { fieldErrors, readForm, type FormState } from "@/lib/form";
 import {
   createUserSchema,
+  deleteUserSchema,
   resetPasswordSchema,
   setBalanceSchema,
   updateUserSchema,
@@ -116,6 +117,43 @@ export async function resetPassword(
   });
 
   return { ok: true, message: "비밀번호를 초기화했습니다." };
+}
+
+/**
+ * 계정 삭제(소프트 삭제). DB row·연차 신청 내역은 보존하고 status 만 DISABLED 로
+ * 전환해 로그인·목록 노출을 차단한다.
+ */
+export async function deleteUser(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const master = await requireMaster();
+
+  const parsed = deleteUserSchema.safeParse(readForm(formData, "userId"));
+  if (!parsed.success) {
+    return { errors: fieldErrors(parsed.error) };
+  }
+  const { userId } = parsed.data;
+
+  if (userId === master.id) {
+    return { message: "본인 계정은 삭제할 수 없습니다." };
+  }
+
+  const target = await db.user.findUnique({ where: { id: userId } });
+  if (!target) return { message: "사용자를 찾을 수 없습니다." };
+  if (target.status === "DISABLED") {
+    return { ok: true, message: "이미 삭제된 계정입니다." };
+  }
+
+  const losingMaster = target.role === "MASTER" && (await activeMasterCount()) <= 1;
+  if (losingMaster) {
+    return { message: "활성 마스터가 최소 1명은 있어야 합니다." };
+  }
+
+  await db.user.update({ where: { id: userId }, data: { status: "DISABLED" } });
+
+  revalidateUserViews(userId);
+  return { ok: true, message: "계정을 삭제했습니다. (신청 내역·연차 데이터는 보존됩니다)" };
 }
 
 export async function setBalance(
