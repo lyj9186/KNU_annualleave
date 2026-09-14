@@ -2,9 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
+import { requireUser } from "@/lib/auth/dal";
 import { createSessionCookie, destroySessionCookie } from "@/lib/auth/session";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
-import { loginSchema, signupSchema } from "@/lib/auth/schema";
+import { changePasswordSchema, loginSchema, signupSchema } from "@/lib/auth/schema";
 import { fieldErrors, readForm, type FormState } from "@/lib/form";
 import { DEFAULT_ANNUAL_DAYS } from "@/lib/leave";
 
@@ -111,6 +112,35 @@ export async function signup(
     message:
       "가입 신청이 완료되었습니다. 마스터가 계정을 승인하면 로그인할 수 있습니다.",
   };
+}
+
+export async function changePassword(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const user = await requireUser();
+
+  const parsed = changePasswordSchema.safeParse(
+    readForm(formData, "currentPassword", "newPassword", "confirmPassword"),
+  );
+  if (!parsed.success) {
+    return { errors: fieldErrors(parsed.error) };
+  }
+
+  const record = await db.user.findUnique({ where: { id: user.id } });
+  if (
+    !record ||
+    !(await verifyPassword(parsed.data.currentPassword, record.passwordHash))
+  ) {
+    return { errors: { currentPassword: ["현재 비밀번호가 올바르지 않습니다."] } };
+  }
+
+  await db.user.update({
+    where: { id: user.id },
+    data: { passwordHash: await hashPassword(parsed.data.newPassword) },
+  });
+
+  return { ok: true, message: "비밀번호를 변경했습니다." };
 }
 
 export async function logout(): Promise<void> {
