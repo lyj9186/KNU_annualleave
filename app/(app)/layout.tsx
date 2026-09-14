@@ -20,6 +20,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   if (user.role === "MASTER") {
     items.push({ href: "/settings", label: "연차설정" });
   }
+  items.push({ href: "/account", label: "내 계정" });
 
   return (
     <div className="min-h-full">
