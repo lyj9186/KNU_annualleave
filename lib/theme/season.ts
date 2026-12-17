@@ -21,3 +21,9 @@ export function seasonalTheme(now: Date = new Date()): SeasonalTheme | null {
  * (번들 밖에서 실행되므로 함수를 직렬화하지 않고 동일 조건을 문자열로 둔다.)
  */
 export const SEASONAL_THEME_SCRIPT = `(function(){try{if(new Date().getMonth()===${XMAS_MONTH})document.documentElement.setAttribute("data-theme","xmas")}catch(e){}})()`;
+
+/**
+ * 로그인 직후 메인으로 갈 때 붙이는 쿼리 이름 — `ChristmasPopup` 이 보고 지운다.
+ * (서버 액션·서버 페이지에서도 읽으므로 "use client" 모듈이 아닌 여기에 둔다.)
+ */
+export const WELCOME_PARAM = "welcome";

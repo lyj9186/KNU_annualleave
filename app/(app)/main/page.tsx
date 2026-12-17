@@ -5,6 +5,8 @@ import { getPendingApprovalCount } from "@/lib/approvals/queries";
 import { clampMonth } from "@/lib/calendar/grid";
 import { CalendarMonth } from "@/components/calendar-month";
 import { BalanceCells } from "@/components/balance-cells";
+import { ChristmasPopup } from "@/components/christmas-popup";
+import { WELCOME_PARAM } from "@/lib/theme/season";
 import {
   Card,
   CardBody,
@@ -50,6 +52,7 @@ export default async function MainPage({
 
   return (
     <div className="space-y-6">
+      <ChristmasPopup welcome={sp[WELCOME_PARAM] === "1"} />
       {canSeeAll && pendingCount > 0 ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           <span>
