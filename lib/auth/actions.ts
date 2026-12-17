@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { WELCOME_PARAM } from "@/lib/theme/season";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth/dal";
 import { createSessionCookie, destroySessionCookie } from "@/lib/auth/session";
@@ -57,7 +58,9 @@ export async function login(
     loginId: user.loginId,
   });
 
-  redirect(next.startsWith("/") ? next : "/main");
+  const dest = next.startsWith("/") ? next : "/main";
+  // 메인으로 가는 경우 시즌 인사 팝업 표시용 표식 (ChristmasPopup 이 읽고 지움)
+  redirect(dest === "/main" ? `/main?${WELCOME_PARAM}=1` : dest);
 }
 
 export async function signup(

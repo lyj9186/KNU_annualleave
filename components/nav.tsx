@@ -25,7 +25,7 @@ export function Nav({ items }: { items: NavItem[] }) {
             className={cn(
               "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors sm:px-3",
               active
-                ? "bg-blue-50 text-blue-700"
+                ? "bg-brand-soft text-brand-ink"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
             )}
           >

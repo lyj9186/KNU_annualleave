@@ -1,0 +1,170 @@
+/* 크리스마스 인사 팝업 — 하늘 · 눈 · 산타 썰매 애니메이션 */
+
+.dialog {
+  /* Tailwind preflight 가 margin 을 0 으로 지우므로 가운데 정렬 복원 */
+  margin: auto;
+  width: min(92vw, 640px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: 0 25px 60px -12px rgb(0 0 0 / 0.45);
+}
+.dialog::backdrop {
+  background: rgb(10 20 35 / 0.6);
+}
+
+.scene {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1a33 0%, #1a355a 55%, #2b5277 100%);
+}
+
+/* 달 */
+.moon {
+  position: absolute;
+  top: 26px;
+  right: 44px;
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 40% 40%, #fffbe8, #f3e3a6);
+  box-shadow: 0 0 40px 10px rgb(255 240 190 / 0.35);
+}
+
+/* 문구 */
+.greeting {
+  position: absolute;
+  inset-inline: 0;
+  top: 64px;
+  margin: 0;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: #f6d77d;
+  text-shadow:
+    0 0 12px rgb(246 215 125 / 0.55),
+    0 2px 0 rgb(0 0 0 / 0.35);
+  z-index: 3;
+}
+
+/* 눈 덮인 언덕 */
+.ground {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 4;
+}
+
+/* 썰매: 왼쪽 밖 → 오른쪽 밖 */
+.sleigh {
+  position: absolute;
+  top: 138px;
+  left: 0;
+  width: 240px;
+  z-index: 2;
+  animation: fly 9s linear infinite;
+}
+.sleighBob {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bob 1.2s ease-in-out infinite;
+}
+@keyframes fly {
+  from {
+    transform: translateX(-260px);
+  }
+  to {
+    transform: translateX(calc(min(92vw, 640px) + 20px));
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+/* 루돌프 코 반짝임 */
+.nose {
+  animation: glow 0.9s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 눈송이 */
+.flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  pointer-events: none;
+  z-index: 5;
+  animation-name: snow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 320px, 0);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+/* 좁은 화면: 달이 문구와 겹치지 않게 작게 모서리로 */
+@media (max-width: 480px) {
+  .moon {
+    top: 14px;
+    right: 16px;
+    width: 38px;
+    height: 38px;
+  }
+  .greeting {
+    top: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh {
+    animation: none;
+    transform: translateX(calc(min(92vw, 640px) / 2 - 120px));
+  }
+  .sleighBob,
+  .nose {
+    animation: none;
+  }
+  .flake {
+    animation: none;
+    transform: translateY(var(--rest));
+  }
+}

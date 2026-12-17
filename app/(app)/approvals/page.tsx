@@ -62,7 +62,7 @@ export default async function ApprovalsPage({
             <span
               className={cn(
                 "ml-1.5 text-xs",
-                status === s ? "text-blue-100" : "text-faint",
+                status === s ? "text-white/70" : "text-faint",
               )}
             >
               {counts[s]}

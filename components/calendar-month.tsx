@@ -24,7 +24,7 @@ function leaveChipClass(l: CalendarLeave): string {
     return "bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200";
   if (l.type === "SICK") return "bg-fuchsia-50 text-fuchsia-700";
   if (l.type === "PUBLIC") return "bg-teal-50 text-teal-700";
-  return "bg-blue-50 text-blue-700";
+  return "bg-brand-soft text-brand-ink";
 }
 
 /** 미니 달력 점 색상 */
@@ -32,7 +32,7 @@ function dotClass(l: CalendarLeave): string {
   if (l.status === "PENDING") return "bg-amber-400";
   if (l.type === "SICK") return "bg-fuchsia-400";
   if (l.type === "PUBLIC") return "bg-teal-500";
-  return "bg-blue-500";
+  return "bg-brand-ring";
 }
 
 /** 모바일 목록 한 줄 */
@@ -132,7 +132,7 @@ export function CalendarMonth({
                 className={cn(
                   "flex min-h-[3rem] select-none flex-col items-center gap-0.5 bg-surface py-1.5 transition-colors",
                   !cell.inMonth && "bg-surface-muted/60",
-                  isSelected && "bg-blue-50",
+                  isSelected && "bg-brand-soft",
                 )}
               >
                 <span
@@ -168,7 +168,7 @@ export function CalendarMonth({
 
         <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
           <span className="flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />연차
+            <span className="h-1.5 w-1.5 rounded-full bg-brand-ring" />연차
           </span>
           <span className="flex items-center gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-400" />병가
@@ -239,8 +239,8 @@ export function CalendarMonth({
                 key={cell.iso}
                 className={cn(
                   "min-h-[92px] border-r border-b border-line p-1",
-                  !cell.inMonth && "bg-slate-50/60",
-                  cell.iso === todayStr && "bg-blue-50",
+                  !cell.inMonth && "bg-surface-muted/60",
+                  cell.iso === todayStr && "bg-today",
                 )}
               >
                 <div

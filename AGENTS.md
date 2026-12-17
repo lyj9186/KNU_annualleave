@@ -23,6 +23,7 @@ lib/
   calendar/  grid(+test)
   status/    types · expand(+test) · csv(+test) · queries(getLeaveUsage)   (연차현황 + CSV)
   holidays/  kr(+test)   (대한민국 공휴일 정적 표 — 매년 갱신)
+  theme/     season(+test)   (시즌 테마 판정 + <head> 인라인 스크립트)
 components/
   ui/        디자인 시스템 (배럴 index.ts). 시맨틱 토큰은 globals.css @theme.
              pages/forms 는 raw slate/blue 대신 토큰(text-title/muted, border-line …) 사용.
@@ -44,5 +45,6 @@ components/
   - 연차현황(`/status`)·승인(`/approvals`) = 승인자(팀장·마스터) 전용. 메인 하단 현황표는 일반 사용자에게 본인 행만 (`getYearOverview(year, onlyUserId)`), 달력은 전원 공개.
 - **달력**(`components/calendar-month.tsx`): 주말·공휴일에는 연차 칩·목록을 표시하지 않는다(소진 안 되므로). 공휴일 날짜는 빨간색 + 명칭. `MonthPicker` 는 `/main` 전용.
 - **연차현황**(`/status`): `getLeaveUsage({ year, fromMonth, toMonth, userId?, type? })` — 월 범위 + 이름 + 종류 조회, 기본값은 당월·전체. `StatusFilters` 가 `?y=&from=&to=&user=&type=` 로 이동. CSV 는 `/status/export` 가 같은 파라미터 사용.
+- **시즌 테마**: 매년 12월(사용자 로컬 날짜) `<html data-theme="xmas">` → `globals.css` 의 `:root[data-theme="xmas"]` 가 토큰만 덮어씀("클래식 포레스트"). 판정은 `lib/theme/season.ts`, 적용은 `app/layout.tsx` `<head>` 인라인 스크립트(정적 페이지도 동작) + `SeasonalTheme`(dev 리마운트 대비). 시즌에만 보일 장식은 `xmas-only` 클래스. 배경 패턴 `public/xmas/pattern.svg`(body)·헤더 아래 전구 줄 `public/xmas/lights.svg`(`.xmas-lights`)도 같은 속성으로만 켜진다. 로그인 직후 `/main?welcome=1`(`WELCOME_PARAM`) → `ChristmasPopup`(`<dialog>`, 산타 썰매·눈 CSS 애니메이션, `prefers-reduced-motion` 존중)이 시즌에만 한 번 열고 주소에서 표식을 지운다. 새 색은 raw `blue-*` 대신 `brand-soft`/`brand-ink`/`brand-disabled`/`today` 토큰을 써야 테마가 따라간다.
 - **비밀번호**: 최소 4자 (`passwordField`, `lib/schema.ts`).
 - 변경 후 검증: `npm run lint` → `npm run typecheck` → `npm test` → `npm run build`.
