@@ -27,8 +27,15 @@
   /* 브랜드 · 강조 */
   --color-brand: var(--color-blue-600);
   --color-brand-hover: var(--color-blue-700);
-  --color-brand-ring: var(--color-blue-500);
+  --color-brand-ring: var(--color-blue-500); /* 포커스 링 · 연차 점 */
+  --color-brand-soft: var(--color-blue-50); /* 선택·오늘 배경, 활성 메뉴 */
+  --color-brand-ink: var(--color-blue-700); /* brand-soft 위 텍스트 */
+  --color-brand-disabled: var(--color-blue-300);
+  --color-today: var(--color-blue-50); /* 데스크톱 달력 오늘 칸 */
   --color-danger: var(--color-rose-600);
+
+  /* 시즌 장식 (기본 테마에서는 쓰이지 않음) */
+  --color-festive: transparent;
 }
 
 :root {
@@ -45,6 +52,50 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------------------
+   시즌 테마: 크리스마스 "클래식 포레스트" — 전나무 초록 · 아이보리 · 금색.
+   lib/theme/season.ts 가 12월에 <html data-theme="xmas"> 를 붙인다.
+   토큰 값만 덮어쓰므로 컴포넌트 수정 없이 전체 화면에 적용된다.
+   --------------------------------------------------------------------------- */
+:root[data-theme="xmas"] {
+  /* 배경 · 면 · 경계 — 따뜻한 아이보리 */
+  --color-canvas: #f4eee2;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #faf5eb;
+  --color-line: #e6ddcb;
+  --color-line-strong: #d3c6ad;
+
+  /* 텍스트 — 초록 기운이 도는 짙은 회색 */
+  --color-ink: #17261d;
+  --color-title: #1b3326;
+  --color-body: #34463b;
+  --color-subtle: #4d5d53;
+  --color-muted: #5f6d64;
+  --color-faint: #959e97;
+
+  /* 브랜드 — 전나무 초록 */
+  --color-brand: #1f5f3f;
+  --color-brand-hover: #164a30;
+  --color-brand-ring: #2e7a51;
+  --color-brand-soft: #e4efe6;
+  --color-brand-ink: #18503a;
+  --color-brand-disabled: #9dbfa9;
+
+  /* 오늘 칸 — 연한 금색 (초록 연차 칩과 구분) */
+  --color-today: #fbf1d3;
+
+  /* 장식 — 금색 */
+  --color-festive: #c9a227;
+}
+
+/* 시즌 테마일 때만 보이는 장식 (예: 헤더 🎄) */
+.xmas-only {
+  display: none;
+}
+:root[data-theme="xmas"] .xmas-only {
+  display: inline;
 }
 
 /* 숫자 컬럼 정렬용 */
