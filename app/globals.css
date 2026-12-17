@@ -90,6 +90,27 @@ body {
   --color-festive: #c9a227;
 }
 
+/* 배경: 트리 장식 패턴 (public/xmas/pattern.svg, 카드 면은 단색 유지) */
+:root[data-theme="xmas"] body {
+  background-image: url("/xmas/pattern.svg");
+  background-size: 240px 240px;
+}
+
+/* 헤더 아래 꼬마전구 줄 (public/xmas/lights.svg 가로 반복) */
+.xmas-lights {
+  display: none;
+}
+:root[data-theme="xmas"] .xmas-lights {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 24px;
+  background: url("/xmas/lights.svg") repeat-x left top / 120px 24px;
+  pointer-events: none;
+  z-index: 10;
+}
+
 /* 시즌 테마일 때만 보이는 장식 (예: 헤더 🎄) */
 .xmas-only {
   display: none;

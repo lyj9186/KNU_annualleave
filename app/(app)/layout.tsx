@@ -24,7 +24,8 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
 
   return (
     <div className="min-h-full">
-      <header className="border-b border-line bg-surface shadow-[inset_0_3px_0_var(--color-festive)]">
+      <header className="relative border-b border-line bg-surface shadow-[inset_0_3px_0_var(--color-festive)]">
+        <div className="xmas-lights" aria-hidden="true" />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1.5 px-4 py-2 sm:py-2.5">
           <span className="shrink-0 text-sm font-bold text-title">
             연차 관리
