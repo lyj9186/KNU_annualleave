@@ -1,9 +1,16 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { Jua } from "next/font/google";
 import { Button } from "@/components/ui";
 import { WELCOME_PARAM, seasonalTheme } from "@/lib/theme/season";
 import styles from "./christmas-popup.module.css";
+
+/**
+ * 하단 인사말용 둥근 한글 폰트 (빌드 시 내려받아 자체 호스팅).
+ * 한글 글리프는 unicode-range 조각으로 필요한 만큼만 받으므로 preload 하지 않는다.
+ */
+const jua = Jua({ weight: "400", preload: false, display: "swap" });
 
 /* 눈송이 — 서버·클라이언트 렌더가 같도록 고정 시드 의사난수로 미리 만든다. */
 const FLAKES = (() => {
@@ -92,7 +99,7 @@ export function ChristmasPopup({ welcome }: { welcome: boolean }) {
       </div>
 
       <div className={styles.footer}>
-        <p className="text-sm text-body">
+        <p className={`${jua.className} text-base text-body`}>
           올 한 해 수고 많으셨습니다. 따뜻한 연말 보내세요!
         </p>
         <Button size="sm" onClick={close} autoFocus>
