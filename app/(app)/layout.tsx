@@ -3,6 +3,7 @@ import { getPendingApprovalCount } from "@/lib/approvals/queries";
 import { Nav, type NavItem } from "@/components/nav";
 import { RoleBadge } from "@/components/ui";
 import { logout } from "@/lib/auth/actions";
+import { SheepMark } from "@/components/sheep-mark";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
@@ -26,12 +27,14 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-full">
       <header className="relative border-b border-line bg-surface shadow-[inset_0_3px_0_var(--color-festive)]">
         <div className="xmas-lights" aria-hidden="true" />
+        <div className="sheep-wool" aria-hidden="true" />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1.5 px-4 py-2 sm:py-2.5">
           <span className="shrink-0 text-sm font-bold text-title">
             연차 관리
             <span className="xmas-only ml-1" aria-hidden="true">
               🎄
             </span>
+            <SheepMark className="ml-1" />
           </span>
           <div className="order-last w-full sm:order-none sm:w-auto">
             <Nav items={items} />

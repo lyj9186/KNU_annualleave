@@ -119,6 +119,67 @@ body {
   display: inline;
 }
 
+/* ---------------------------------------------------------------------------
+   시즌 테마: 2027 붉은 양의 해 "솜사탕 양" — 피치 크림 · 코랄 레드 · 양털 흰색.
+   lib/theme/season.ts 의 DATED_THEMES 기간(신정 ~ 설 연휴)에 <html data-theme="sheep">.
+   --------------------------------------------------------------------------- */
+:root[data-theme="sheep"] {
+  /* 배경 · 면 · 경계 — 피치 크림 */
+  --color-canvas: #fff6f1;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fff8f5;
+  --color-line: #f3ddd3;
+  --color-line-strong: #e6c7bb;
+
+  /* 텍스트 — 붉은 기운이 도는 짙은 갈색 */
+  --color-ink: #3a2a27;
+  --color-title: #33231f;
+  --color-body: #54403b;
+  --color-subtle: #6b5550;
+  --color-muted: #7a5f58;
+  --color-faint: #b39a92;
+
+  /* 브랜드 — 코랄 레드 (흰 글씨 대비 5.1:1) */
+  --color-brand: #c0443b;
+  --color-brand-hover: #a63a32;
+  --color-brand-ring: #d4584e;
+  --color-brand-soft: #fde4de;
+  --color-brand-ink: #a63a32;
+  --color-brand-disabled: #e8a9a2;
+
+  /* 오늘 칸 — 연한 살구색 (코랄 연차 칩과 구분) */
+  --color-today: #ffe9c2;
+}
+
+/* 배경: 양털 구름 · 하트 패턴 (public/sheep/pattern.svg) */
+:root[data-theme="sheep"] body {
+  background-image: url("/sheep/pattern.svg");
+  background-size: 140px 140px;
+}
+
+/* 헤더 아래 몽글몽글한 양털 테두리 (public/sheep/wool-edge.svg 가로 반복) */
+.sheep-wool {
+  display: none;
+}
+:root[data-theme="sheep"] .sheep-wool {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 14px;
+  background: url("/sheep/wool-edge.svg") repeat-x left top / 28px 14px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 양의 해 테마일 때만 보이는 장식 (예: 헤더 아기 양) */
+.sheep-only {
+  display: none;
+}
+:root[data-theme="sheep"] .sheep-only {
+  display: inline-block;
+}
+
 /* 숫자 컬럼 정렬용 */
 @utility tabular {
   font-variant-numeric: tabular-nums;
